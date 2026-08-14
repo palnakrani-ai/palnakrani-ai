@@ -2,17 +2,17 @@
 
 I'm an AI engineer working on production LLM systems, and most of what I build starts from the assumption that the input is hostile and the model will sometimes be wrong. That means a lot of my time goes into the parts that catch failures: grounded retrieval that cites its sources or refuses to answer, deterministic checks sitting over model output, prompt injection screening, and approval gates in front of anything irreversible.
 
-Right now I'm lead AI engineer at Kyoorious.ai, where I work on LLM evaluation services, semantic deduplication over pgvector, and Go/gRPC microservices.
+Right now I'm lead AI engineer at Kyoorious.ai, where I work on LLM evaluation services over gRPC and semantic deduplication over pgvector.
 
 ---
 
 ### Deployed systems
 
-All four are live, and all four are open to adversarial testing.
+Three are live and open to adversarial testing. LeadTriage is in the repo while I rework it.
 
 | Project | What it does | Live |
 |---|---|---|
-| **[LeadTriage](https://github.com/palnakrani-ai/leadtriage)** | AI lead qualification with stored reasoning and human approval before any email sends. An injection attempt demanding a score of 100 was scored **5**. | [demo](https://leadtriage-one.vercel.app) |
+| **[LeadTriage](https://github.com/palnakrani-ai/leadtriage)** | AI lead qualification with stored reasoning and human approval before any email sends. An injection attempt demanding a score of 100 was scored **5**. | [source](https://github.com/palnakrani-ai/leadtriage) |
 | **[DocSentry](https://github.com/palnakrani-ai/docsentry)** | RAG that treats grounding as a hard constraint, so it cites the exact source section or says it doesn't know. Every injection attempt was caught before reaching the model. | [demo](https://docsentry-61p5.onrender.com) |
 | **[InvoiceLens](https://github.com/palnakrani-ai/invoicelens)** | Multimodal extraction paired with 7 deterministic checks, so a model error can't quietly reach a ledger. Backed by a 51-test suite on the validation layer. | [demo](https://invoicelens.onrender.com) |
 | **[TriageDeck](https://github.com/palnakrani-ai/triagedeck)** | Message triage with rule-based escalation. An injection demanding *urgent priority 100* came out classified at **urgency 0**. | [demo](https://triagedeck.onrender.com) |
@@ -25,7 +25,7 @@ Try to break them. That's what the demos are there for.
 
 - Expanding test coverage across the validation and escalation layers
 - Adversarial evaluation, mostly figuring out where these systems still fail and why
-- Go and gRPC service architecture at Kyoorious.ai
+- Retrieval quality measurement on a labelled question set, so grounding decisions are scored instead of assumed
 
 **Recent activity** <sub>· updated daily</sub>
 
@@ -39,10 +39,10 @@ _Populating on the next scheduled run._
 
 | | |
 |---|---|
-| **Languages** | Python · Go · TypeScript · SQL |
+| **Languages** | Python · TypeScript · SQL |
 | **LLM & AI** | RAG · agents · LLM evaluation · prompt injection defense · embeddings · structured outputs |
 | **Tooling** | LangChain · Gemini / OpenAI / Anthropic APIs · Composio · Trigger.dev · pytest |
-| **Backend** | FastAPI · gRPC & Protocol Buffers · Node · microservices |
+| **Backend** | FastAPI · Node · gRPC · REST APIs · background workers |
 | **Data & Infra** | PostgreSQL · pgvector · MongoDB · ChromaDB · Docker · Vercel · Render |
 
 ---
