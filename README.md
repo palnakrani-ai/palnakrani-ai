@@ -13,7 +13,7 @@ All four are live and open to adversarial testing.
 | Project | What it does | Live |
 |---|---|---|
 | **[LeadTriage](https://github.com/palnakrani-ai/leadtriage)** | AI lead qualification with stored reasoning and human approval before any email sends. An injection attempt demanding a score of 100 was scored **0**. | [demo](https://leadtriage-one.vercel.app/demo) |
-| **[DocSentry](https://github.com/palnakrani-ai/docsentry)** | RAG that treats grounding as a hard constraint, so it cites the exact source section or says it doesn't know. Every injection attempt was caught before reaching the model. | [demo](https://docsentry-61p5.onrender.com) |
+| **[DocSentry](https://github.com/palnakrani-ai/docsentry)** | RAG that treats grounding as a hard constraint, so it cites the exact source section or says it doesn't know. LangChain LCEL for composition, with the grounding gate and citation checks in plain code rather than in the prompt. 53-test suite, LangSmith traced. | [demo](https://docsentry-61p5.onrender.com) |
 | **[InvoiceLens](https://github.com/palnakrani-ai/invoicelens)** | Multimodal extraction paired with 7 deterministic checks, so a model error can't quietly reach a ledger. Backed by a 51-test suite on the validation layer. | [demo](https://invoicelens.onrender.com) |
 | **[TriageDeck](https://github.com/palnakrani-ai/triagedeck)** | Message triage with rule-based escalation. An injection demanding *urgent priority 100* came out classified at **urgency 0**. | [demo](https://triagedeck.onrender.com) |
 
@@ -43,7 +43,7 @@ _Populating on the next scheduled run._
 |---|---|
 | **Languages** | Python · TypeScript · SQL |
 | **LLM & AI** | RAG · agents · LLM evaluation · prompt injection defense · embeddings · structured outputs |
-| **Tooling** | LangChain · Gemini / OpenAI / Anthropic APIs · Composio · Trigger.dev · pytest |
+| **Tooling** | LangChain (LCEL) · LangSmith · Gemini / OpenAI / Anthropic APIs · Composio · Trigger.dev · pytest |
 | **Backend** | FastAPI · Node · gRPC · REST APIs · background workers |
 | **Data & Infra** | PostgreSQL · pgvector · MongoDB · ChromaDB · Docker · Vercel · Render |
 
